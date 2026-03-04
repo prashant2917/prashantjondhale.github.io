@@ -1,72 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Prashant Jondhale | Android Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>Prashant Jondhale | Senior Android Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-color: #f4f6f9;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --primary: #4f46e5;
+}
+
+body.dark {
+  --bg-color: #0f172a;
+  --text-color: #f1f5f9;
+  --card-bg: #1e293b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s ease;
+}
+
+header {
+  text-align:center;
+  padding:70px 20px;
+  background: linear-gradient(135deg,#4f46e5,#9333ea);
+  color:white;
+  position:relative;
+}
+
+.profile-pic {
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  object-fit: cover;
+  object-position:center;
+  border:4px solid white;
+  margin-bottom:20px;
+}
+
+h1 { font-size:2.5rem; }
+
+.typing {
+  font-size:1.2rem;
+  margin-top:10px;
+  min-height:30px;
+}
+
+.toggle-btn {
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:white;
+  color:black;
+  padding:8px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:0.8rem;
+}
+
+section {
+  padding:60px 10%;
+}
+
+h2 {
+  text-align:center;
+  margin-bottom:40px;
+  font-size:2rem;
+  color:var(--primary);
+}
+
+.card-container {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:var(--card-bg);
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  transition:0.3s ease;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+ul { list-style:none; }
+
+.contact a, .resume-btn {
+  display:inline-block;
+  margin:10px 10px 0 0;
+  padding:10px 18px;
+  background:var(--primary);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  transition:0.3s;
+}
+
+.contact a:hover, .resume-btn:hover {
+  opacity:0.8;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  background:#111827;
+  color:white;
+  font-size:0.9rem;
+}
+
+@media(max-width:768px){
+  h1{font-size:2rem;}
+  section{padding:40px 5%;}
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <h1>Prashant Jondhale</h1>
-    <p>Senior Android Engineer | 11 Years Experience | Kotlin | Jetpack Compose</p>
+  <div class="toggle-btn" onclick="toggleTheme()">Toggle Theme</div>
+
+  <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+
+  <h1>Prashant Jondhale</h1>
+  <div class="typing" id="typing"></div>
+
+  <a href="resume.pdf" class="resume-btn" download>Download Resume</a>
 </header>
 
 <section>
-    <h2>About Me</h2>
-    <p>
-        I am a professional Android developer with 11 years of experience building scalable,
-        production-grade applications across banking, smart home, automobile, and finance domains.
-        I specialize in Kotlin, Jetpack Compose, Clean Architecture, and performance optimization.
-    </p>
+<h2>About Me</h2>
+<div class="card">
+<p>
+I’m a Senior Android Engineer with 10+ years of experience building scalable, high-performance mobile applications across banking, finance, smart home, automobile, and enterprise domains.
+<br><br>
+I specialize in Kotlin, Jetpack Compose, and Clean Architecture, with a strong focus on writing maintainable, testable, and production-ready code. Over the years, I’ve led feature development, resolved critical production issues, conducted code reviews, and collaborated closely with cross-functional teams in agile environments.
+<br><br>
+My engineering philosophy is simple: build systems that are robust, scalable, and user-centric. I believe great mobile applications are not just built — they are architected thoughtfully, optimized continuously, and maintained with discipline.
+<br><br>
+I am currently focused on contributing to product-driven teams where technical depth, ownership, and impact matter.
+
+
+</p>
+</div>
 </section>
 
 <section>
-    <h2>Skills</h2>
-    <ul>
-        <li>Kotlin, Java</li>
-        <li>Jetpack Compose</li>
-        <li>MVVM, Clean Architecture</li>
-        <li>Hilt / Dagger</li>
-        <li>Coroutines & Flow</li>
-        <li>Firebase, Room, Retrofit</li>
-        <li>Unit Testing (JUnit, Mockito)</li>
-    </ul>
+<h2>Skills</h2>
+<div class="card-container">
+<div class="card">
+<h3>Android</h3>
+<ul>
+<li>Kotlin</li>
+<li>Java</li>
+<li>Jetpack Compose</li>
+<li>Clean Architecture</li>
+<li>Hilt / Dagger</li>
+<li>Coroutines & Flow</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Tools</h3>
+<ul>
+<li>Firebase</li>
+<li>Room</li>
+<li>Realm</li>
+<li>Retrofit</li>
+<li>Git & CI/CD</li>
+<li>Unit Testing</li>
+</ul>
+</div>
+</div>
 </section>
 
 <section>
-    <h2>Key Projects</h2>
-    <div class="project">
-        <h3>Milk Bill Tracking App</h3>
-        <p>Jetpack Compose based app with rate management, bill calculation, CSV/PDF export and notifications.</p>
-    </div>
+<h2>Broader Technical Exposure</h2>
+<div class="card-container">
 
-    <div class="project">
-        <h3>Digital Library App</h3>
-        <p>Clean architecture Android app with authentication, book discovery, PDF reader and TTS support.</p>
-    </div>
+<div class="card">
+<h3>Backend & System Understanding</h3>
+<p>
+Experience working with REST APIs, authentication flows,
+database design concepts, and scalable backend architectures.
+Currently expanding expertise in Spring Boot(Java) and secure API design.
+</p>
+</div>
+
+<div class="card">
+<h3>Python</h3>
+<p>
+Working knowledge of Python for automation, scripting,
+and exploring machine learning fundamentals.
+</p>
+</div>
+
+<div class="card">
+<h3>JavaScript</h3>
+<p>
+Familiar with JavaScript fundamentals and modern frontend concepts,
+enabling effective collaboration with web engineering teams.
+</p>
+</div>
+
+</div>
 </section>
-
 <section>
-    <h2>Professional Experience</h2>
-    <p>
-        11+ years in native Android development following Agile methodology.
-        Experienced in feature development, code reviews, production issue resolution,
-        and working with cross-functional teams in client-facing environments.
-    </p>
+<h2>AI&#45;Tools</h2>
+
+<div class="card">
+<ul>
+  <li>Amazon Q &#45; AI&#45;powered coding assistance</li>
+  <li>ChatGPT &#45; Refactoring, documentation & debugging support</li>
+  <li>Google Gemini &#45; Architecture ideation & problem solving</li>
+  <li>GitHub Copilot &#45; Intelligent code completion & suggestions</li>
+  </ul>
+</div>
+
 </section>
-
 <section>
-    <h2>Contact</h2>
-    <p>Email: yourmail@email.com</p>
-    <p>LinkedIn: linkedin.com/in/yourprofile</p>
-    <p>GitHub: github.com/yourusername</p>
+<h2>Awards & Recognitions</h2>
+<div class="card">
+<ul>
+<li><strong>5× On-the-Spot Awards</strong> &#45; Recognized for exceptional feature delivery and technical excellence at TCS</li>
+<li><strong>Contextual Master Award</strong> &#45; TCS</li>
+<li><strong>Silver Mentor Award</strong> &#45; TCS</li>
+<li><strong>Best Team Award</strong> &#45; TCS</li>
+<li><strong>Special Initiative Award</strong> &#45; TCS</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Contact</h2>
+<div class="card contact">
+<p>Let's connect and build impactful products.</p>
+<a href="mailto:jondhaleprashant@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/prashantjondhale/" target="_blank">LinkedIn</a>
+<a href="https://github.com/prashant2917/" target="_blank">GitHub</a>
+</div>
 </section>
 
 <footer>
-    <p>© 2026 Prashant Jondhale</p>
+© 2026 Prashant Jondhale | Built with Passion 🚀
 </footer>
+
+<script>
+// Dark Mode Toggle
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+
+// Typing Effect
+const roles = [
+  "Senior Android Engineer",
+  "Android Team Lead",
+  "Kotlin & Jetpack Compose Expert",
+  "Clean Architecture Advocate",
+  "Mobile Performance Optimizer"
+];
+
+let i = 0, j = 0, current = "", isDeleting = false;
+
+function type(){
+  current = roles[i];
+  if(!isDeleting){
+    document.getElementById("typing").textContent = current.substring(0,j++);
+    if(j > current.length){
+      isDeleting = true;
+      setTimeout(type,1000);
+      return;
+    }
+  } else {
+    document.getElementById("typing").textContent = current.substring(0,j--);
+    if(j < 0){
+      isDeleting = false;
+      i = (i + 1) % roles.length;
+    }
+  }
+  setTimeout(type, isDeleting ? 50 : 100);
+}
+type();
+</script>
 
 </body>
 </html>
